@@ -11,9 +11,15 @@ A research assistant that answers questions with cited sources. It runs fully lo
 
 See [REPORT.md](REPORT.md) for the architecture diagram, design decisions and trade-offs.
 
+![Folio web UI: a cited answer with its sources panel](screenshots/3_completed_answer.png)
+
 ## Setup (macOS, tested on an 8 GB MacBook Air)
 
 ```bash
+# 0. Get the code
+git clone https://github.com/ROUSenghak/Research-Assistant.git
+cd Research-Assistant
+
 # 1. Tools
 brew install uv ollama          # or see https://docs.astral.sh/uv and https://ollama.com
 ollama serve                    # skip if the Ollama app is already running

@@ -59,58 +59,22 @@ no research. I measured the model's first decision (tool call or not) instead of
   graph discards its answer and searches with the user's words. Applying this to every turn stored irrelevant
   pages for "Summarize our conversation" (JFK, 2010s music), so it now runs only while the thread has no sources.
 
-**Other bugs found only by running live**: Wikipedia access failed three ways, hidden by the graceful error
-handling (missing CA certificates in python.org's macOS Python, a 403 for a User-Agent without contact info, 429
-throttling). One answer looped for 4,700 tokens (9 min). The model copied the reference list from earlier
-answers and leaked `</tool_calls>` markup. Tool results hid paper authors, so "Who proposed RAG?" was
-unanswerable. A relevance threshold rejected *Lost in the Middle* for long queries. Each has a fix and,
-where practical, a test.
+Live runs also exposed bugs the offline tests could not: silent Wikipedia failures (missing CA certificates, 403,
+429), a 4,700-token answer loop and leaked `</tool_calls>` markup. Each has a fix and, where practical, a test.
 
 ## 4. Observed results (8 GB MacBook Air, transcripts in `demo/`)
 
-| Measurement | Intel Homebrew Ollama 0.17 (Rosetta, `100% CPU`) | Native Ollama 0.40.24 (`100% GPU`) |
-|---|---|---|
-| Simple tool call, warm | 14.7–15.6 s (79 s first) | 2.4–2.9 s (4.4 s first) |
-| Agent first decision | 49–241 s | 6–10 s |
-| Full turn: search + cited answer | 5 min 22 s | 32–53 s (final run: 46, 32, 42, 38 s) |
-| Answer from stored sources (summary) | n/a | 16–18 s (earlier runs; in the final run the model searched again) |
-
-Tool selection, memory across a restart, stable IDs, thread isolation and both error paths behaved as intended
-in the final recordings. Swap use of 4–7 GB during testing adds variance.
+With native Ollama on the GPU, a full turn (search + cited answer) took 32–53 s; an Intel build under Rosetta took
+5 min 22 s. Tool selection, memory across a restart, stable IDs, thread isolation and both error paths behaved as
+intended in the final recordings.
 
 ## 5. Web interface (Folio)
 
-`app.py` is a Streamlit workspace over the same graph and SQLite checkpoints as the CLI, styled after a static HTML
-prototype. Sidebar: search, Saved and Recent conversations, model status. Main area: a top bar with Save and Export,
-the answers, and a Sources / Activity panel that stacks below the answers on narrow screens. Everything shown is
-rebuilt from saved state by `research_view.py`, which does not import Streamlit and is unit-tested. The prototype's
-sample answers and keyword matching were not ported.
-
-| Decision | Why | Trade-off |
-|---|---|---|
-| Inline `S#` chips link to the source; chip buttons under each answer open it in the panel | Streamlit cannot put buttons inside Markdown text | Two citation controls; a custom component could merge them |
-| Panel switch is a segmented control, not `st.tabs` | Code can select it, so "3 sources · 2 tool calls" opens the right view for one answer | Looks less like tabs |
-| Suggested follow-up from a fixed rule: a source the last search found but no answer cited, papers first | No extra model call (a model-written suggestion would add 5–20 s per turn) | Can suggest a loosely related Wikipedia result |
-| RAG diagram only when an answer cites Lewis et al. 2020 | Tied to retrieved evidence, not to question keywords | Fixed content, captioned as not taken from the sources |
-| Saved threads in Folio's own table `folio_saved_threads` | LangGraph's checkpoint tables stay untouched | One more table if the storage changes |
-| Source covers generated from the source key only | Visual distinction without inventing facts about a source | Decorative; all Wikipedia covers look alike |
-
-**Found in live UI checks** (headless Chrome driving the app against Ollama, on a copy of `research.db`):
-
-- **Follow-up wording steers tool choice.** "What does the paper “…” say about this?" made the model search only
-  Wikipedia and answer "based on general knowledge" while citing a Wikipedia article. The model knows earlier
-  sources only by title (§2), so it must search again to read one. Worded as "Search the paper library: what does
-  “…” say about this?", the suggestion made it call `search_local_docs` with the title and cite the paper. This is
-  the same fragility as in §3.
-- **Stale empty page.** During a conversation's first question, the empty page stayed on screen, faded, for the
-  whole run: Streamlit keeps a replaced block's contents until the run ends, even inside `st.empty()`. Separate
-  slots for the empty page and the conversation fixed it.
-- **`st.html` strips SVG** in this Streamlit version, so the logo and diagram are drawn with `st.image`.
-
-In the final UI runs (native Ollama), the first activity line appeared 4.5–11 s after asking, a full turn took
-24–34 s and a follow-up 22–28 s. Save survived a server restart, and with Ollama unreachable the question failed
-with a visible error and the app kept running. `tests/test_view.py` covers the export, follow-up and diagram rules,
-covers, URL encoding and saved threads; the screenshots in `screenshots/` come from the live runs.
+`app.py` is a Streamlit UI over the same graph and SQLite checkpoints as the CLI; everything it shows (answers,
+citation chips, sources, a per-answer activity log) is rebuilt from saved state by `research_view.py`, which is
+unit-tested without Streamlit. Live UI testing repeated the lesson of §3: a suggested follow-up worded "What does
+the paper … say?" made the model search only Wikipedia, while "Search the paper library: …" made it call
+`search_local_docs` and cite the paper. Features are described in the README.
 
 ## 6. Limitations and future improvements
 
@@ -124,7 +88,5 @@ covers, URL encoding and saved threads; the screenshots in `screenshots/` come f
   Wikipedia failed and the model fell back to local docs. When Wikipedia worked, the model searched only
   Wikipedia and correctly reported insufficient evidence (`demo/03_authors_question.txt`).
 - **Wikipedia throttles this shared IP**, so many runs used local docs only. Set `WIKIPEDIA_CONTACT`, add caching.
-- **UI gaps from Streamlit**: no keyboard shortcut for search; inline citation chips open the original page rather
-  than the panel; a saved conversation opens at its latest answer because the chat container sticks to the bottom.
 - **Next**: BM25 or embeddings for a larger corpus; streaming tokens in the UI; a 20–30 question evaluation set
   to compare prompts and models (e.g. `qwen3:8b`) on tool-call rate and citation support.
