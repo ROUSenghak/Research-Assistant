@@ -1,0 +1,26 @@
+[project]
+name = "sudu-research-agent"
+version = "0.1.0"
+description = "Research Assistant Agent (LangGraph + Ollama) for the SuDu AI internship pre-task"
+authors = [
+    { name = "ROUSenghak", email = "rousenghak9@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.5",
+    "langgraph-checkpoint-sqlite>=3.2.0",
+    "streamlit>=1.68.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

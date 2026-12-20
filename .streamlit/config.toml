@@ -1,0 +1,27 @@
+# Folio visual system: white page, light-gray sidebar, near-black text, one purple accent, serif headings.
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#5842C0"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F7"
+textColor = "#18181B"
+linkColor = "#5842C0"
+linkUnderline = false
+borderColor = "#E4E4E9"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "small"
+buttonRadius = "small"
+baseFontSize = 15
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif"
+headingFont = "Georgia, 'Times New Roman', serif"
+headingFontWeights = [400, 600, 600, 600, 600, 600]
+codeFont = "'SF Mono', Menlo, Consolas, monospace"
+grayColor = "#6B6B76"
+
+[theme.sidebar]
+backgroundColor = "#F7F7F9"
+secondaryBackgroundColor = "#EEEEF2"

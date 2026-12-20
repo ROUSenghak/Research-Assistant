@@ -1,0 +1,20 @@
+$ printf 'Who proposed retrieval-augmented generation?
+/quit
+' | uv run python cli.py --thread authors
+Thread 'authors': 0 stored messages, 0 sources. Type /quit to exit.
+
+You:   [tool call] search_wikipedia({'query': 'retrieval augmented generation'})
+  [tool result] search_wikipedia: [S1] Retrieval-augmented generation - Wikipedia. https://en.wikipedia.org/wiki/Retrieval-a
+                [S2] Vector database - Wikipedia. https://en.wikipedia.org/wiki/Vector_database
+                [S3] Prompt engineering - Wikipedia. https://en.wikipedia.org/wiki/Prompt_engineering
+                [S4] Knowledge cutoff - Wikipedia. https://en.wikipedia.org/wiki/Knowledge_cutoff
+                [S5] LangChain - Wikipedia. https://en.wikipedia.org/wiki/LangChain
+
+Assistant: The provided search results do not specify who proposed retrieval-augmented generation (RAG). While the results describe what RAG is and its applications [S1], there is no mention of the original proposer or inventor of the technique. Further research would be needed to identify the individual or team behind its proposal.
+
+Sources (confirmed retrieved; not proof of every claim):
+[S1] Retrieval-augmented generation - Wikipedia. https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+
+(22.9s)
+
+You: 

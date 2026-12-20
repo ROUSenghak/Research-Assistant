@@ -1,0 +1,32 @@
+$ printf '/sources
+/quit
+' | uv run python cli.py --thread other
+Thread 'other': 0 stored messages, 0 sources. Type /quit to exit.
+
+You: 
+You: 
+$ printf 'Who invented the transistor?
+/quit
+' | HTTPS_PROXY=http://127.0.0.1:9 NO_PROXY=localhost,127.0.0.1 uv run python cli.py --thread errors
+Thread 'errors': 0 stored messages, 0 sources. Type /quit to exit.
+
+You:   [tool call] search_wikipedia({'query': 'inventor of the transistor'})
+  [tool result] search_wikipedia: ERROR: Wikipedia request failed: [Errno 61] Connection refused
+
+Assistant: I cannot retrieve information about who invented the transistor due to a connection error with Wikipedia. Please allow me to assist you further if you have another query.
+
+Note: this answer cites no retrieved sources.
+
+(8.8s)
+
+You: 
+$ printf 'What is RAG?
+/quit
+' | OLLAMA_MODEL=no-such-model uv run python cli.py --thread errors-model
+Thread 'errors-model': 0 stored messages, 0 sources. Type /quit to exit.
+
+You: 
+[error] Cannot get an answer from Ollama: model 'no-such-model' not found (status code: 404)
+        Check `ollama serve` is running and `ollama pull no-such-model` has been done.
+
+You: 

@@ -1,0 +1,90 @@
+$ printf 'What is retrieval-augmented generation and what problem does it solve?
+How can we evaluate such a system?
+/quit
+' | uv run python cli.py --thread demo
+Thread 'demo': 0 stored messages, 0 sources. Type /quit to exit.
+
+You: 
+[error] Cannot get an answer from Ollama: model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details (status code: 500)
+        Check `ollama serve` is running and `ollama pull qwen3:4b-instruct` has been done.
+
+You:   [tool call] search_wikipedia({'query': 'retrieval-augmented generation'})
+  [tool call] search_local_docs({'query': 'evaluation of retrieval-augmented generation systems'})
+  [tool result] search_wikipedia: [S1] Retrieval-augmented generation - Wikipedia. https://en.wikipedia.org/wiki/Retrieval-a
+                [S2] Vector database - Wikipedia. https://en.wikipedia.org/wiki/Vector_database
+                [S3] Prompt engineering - Wikipedia. https://en.wikipedia.org/wiki/Prompt_engineering
+                [S4] Knowledge cutoff - Wikipedia. https://en.wikipedia.org/wiki/Knowledge_cutoff
+                [S5] ChromaDB - Wikipedia. https://en.wikipedia.org/wiki/ChromaDB
+  [tool result] search_local_docs: [S6] Ragas: Automated Evaluation of Retrieval Augmented Generation - Shahul Es et al. (202
+                [S7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Patrick Lewis et a
+                [S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akar
+
+Assistant: Retrieval-augmented generation (RAG) is a technique that enables large language models (LLMs) to retrieve and incorporate new information from external data sources [S1]. In this approach, LLMs first refer to a specified set of documents—such as databases or knowledge bases—and then generate responses based on both their pre-existing training data and the retrieved external information.
+
+The primary problem RAG solves is that traditional LLMs are limited by their training data cutoff. Since models are pretrained, their knowledge is fixed at the date up to which their training data extends [S4]. As a result, they cannot access or utilize post-cutoff factual information. This can lead to hallucinations—false or inaccurate responses—when answering questions about recent events or specific facts not present in their original training dataset. RAG mitigates this by allowing LLMs to dynamically retrieve up-to-date knowledge from external sources during inference.
+
+To evaluate such a system, Ragas is introduced as an automated framework for reference-free evaluation of RAG pipelines [S6]. This means it assesses the quality and relevance of retrieved information without requiring explicit references or ground truth answers. The framework evaluates aspects like retrieval accuracy, response coherence, and factual consistency by analyzing outputs from the RAG pipeline. Additionally, research highlights that evaluating RAG systems is challenging due to their complex architecture involving both retrieval and generation modules [S6]. Thus, tools such as Ragas help provide a structured way to assess performance without relying on external references.
+
+Sources (confirmed retrieved; not proof of every claim):
+[S1] Retrieval-augmented generation - Wikipedia. https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+[S4] Knowledge cutoff - Wikipedia. https://en.wikipedia.org/wiki/Knowledge_cutoff
+[S6] Ragas: Automated Evaluation of Retrieval Augmented Generation - Shahul Es et al. (2023). https://arxiv.org/abs/2309.15217
+
+(113.3s)
+
+You: 
+### (program exited; restarting with the same thread)
+
+$ printf 'Does adding more retrieved passages to the prompt always help? What does research on long contexts say?
+Summarize our conversation so far in three bullet points with citations.
+/sources
+/quit
+' | uv run python cli.py --thread demo
+Thread 'demo': 6 stored messages, 8 sources. Type /quit to exit.
+
+You:   [tool call] search_local_docs({'query': 'long context RAG research effectiveness of multiple retrieved passages'})
+  [tool result] search_local_docs: [S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akar
+                [S9] Lost in the Middle: How Language Models Use Long Contexts - Nelson F. Liu et al. (202
+                [S7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Patrick Lewis et a
+
+Assistant: Adding more retrieved passages to the prompt does not always help and may even degrade performance. Research indicates that language models do not robustly utilize longer contexts or retrieve relevant information efficiently when presented with excessive or irrelevant content [S9]. In particular, studies show that model performance can decline significantly if the position of relevant information in a long context is altered—suggesting poor contextual awareness.
+
+Moreover, indiscriminate retrieval and inclusion of passages (without relevance filtering) lead to inefficiencies and potential factual inaccuracies. Self-RAG research highlights that simply retrieving more passages without evaluating their necessity or relevance results in suboptimal outcomes [S8]. Therefore, the quality and relevance of retrieved content matter far more than quantity.
+
+In summary, while retrieval-augmented generation improves factual accuracy by incorporating external knowledge, adding more passages without filtering or prioritization does not guarantee better performance. Instead, effective RAG systems focus on retrieving only relevant and high-quality information to enhance response reliability [S8].
+
+Sources (confirmed retrieved; not proof of every claim):
+[S9] Lost in the Middle: How Language Models Use Long Contexts - Nelson F. Liu et al. (2023). https://arxiv.org/abs/2307.03172
+[S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akari Asai et al. (2023). https://arxiv.org/abs/2310.11511
+
+(49.2s)
+
+You:   [tool call] search_local_docs({'query': 'effect of number of retrieved passages on RAG performance'})
+  [tool call] search_wikipedia({'query': 'long context in language models'})
+  [tool result] search_local_docs: [S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akar
+                [S7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Patrick Lewis et a
+                [S6] Ragas: Automated Evaluation of Retrieval Augmented Generation - Shahul Es et al. (202
+  [tool result] search_wikipedia: ERROR: Wikipedia request failed: HTTP 429 Too Many Requests
+
+Assistant: - Adding more retrieved passages to the prompt does not always improve performance; research shows that indiscriminate retrieval leads to inefficiencies and factual inaccuracies, as LLMs may fail to prioritize relevant content [S8].  
+- Long-context usage in language models is limited by their poor ability to effectively utilize extended input sequences, with studies indicating degraded performance when irrelevant or excessive information is included [S9].  
+- Evaluation of RAG systems relies on frameworks like Ragas, which provides reference-free assessment of retrieval and generation quality without requiring explicit ground truth data [S6].
+
+Sources (confirmed retrieved; not proof of every claim):
+[S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akari Asai et al. (2023). https://arxiv.org/abs/2310.11511
+[S9] Lost in the Middle: How Language Models Use Long Contexts - Nelson F. Liu et al. (2023). https://arxiv.org/abs/2307.03172
+[S6] Ragas: Automated Evaluation of Retrieval Augmented Generation - Shahul Es et al. (2023). https://arxiv.org/abs/2309.15217
+
+(40.5s)
+
+You:   [S1] Retrieval-augmented generation - Wikipedia. https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+  [S2] Vector database - Wikipedia. https://en.wikipedia.org/wiki/Vector_database
+  [S3] Prompt engineering - Wikipedia. https://en.wikipedia.org/wiki/Prompt_engineering
+  [S4] Knowledge cutoff - Wikipedia. https://en.wikipedia.org/wiki/Knowledge_cutoff
+  [S5] ChromaDB - Wikipedia. https://en.wikipedia.org/wiki/ChromaDB
+  [S6] Ragas: Automated Evaluation of Retrieval Augmented Generation - Shahul Es et al. (2023). https://arxiv.org/abs/2309.15217
+  [S7] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks - Patrick Lewis et al. (2020). https://arxiv.org/abs/2005.11401
+  [S8] Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection - Akari Asai et al. (2023). https://arxiv.org/abs/2310.11511
+  [S9] Lost in the Middle: How Language Models Use Long Contexts - Nelson F. Liu et al. (2023). https://arxiv.org/abs/2307.03172
+
+You: 

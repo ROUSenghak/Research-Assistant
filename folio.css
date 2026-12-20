@@ -1,0 +1,74 @@
+/* Folio: layout details the theme in .streamlit/config.toml cannot express.
+   Selectors use Streamlit's stable data-testid attributes and st-key-<key> classes from widget keys. */
+
+/* Remove Streamlit chrome (keeps the sidebar toggle). */
+[data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"], footer { display: none !important; }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { padding-top: 1.25rem; max-width: 1360px; }
+
+/* Wordmark. */
+.st-key-brand p { font: 600 28px/1 Georgia, "Times New Roman", serif; letter-spacing: -1.2px; color: #21212b; margin: 0; }
+
+/* Explanatory RAG figure. */
+[class*="st-key-diagram-fig-"] img { border: 1px solid #ebe9f7; border-radius: 8px; max-width: 640px; }
+
+/* Top bar: breadcrumb on the left, Save and Export on the right, a rule below. */
+.st-key-topbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #E5E5EB;
+  padding: 0.5rem 0 0.4rem; margin-bottom: 0.6rem; }
+.st-key-topbar p { color: #686978; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-key-topbar strong { color: #21212b; font-weight: 550; }
+.st-key-topbar [data-testid="stMarkdown"] { min-width: 0; flex: 1 1 0; }
+.st-key-export button { font-size: 0.9rem; }
+
+/* Questions read as serif headings; answers as notes. */
+[class*="st-key-question-"] p { font: 400 clamp(1.8rem, 2.4vw, 2.5rem)/1.16 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.03em; color: #1b1b29; overflow-wrap: anywhere; }
+[class*="st-key-answer-"] p, [class*="st-key-answer-"] li { font-size: 1.05rem; line-height: 1.68; color: #33343f; }
+[class*="st-key-answer-"] a { font-weight: 500; }
+
+/* Inline citations ([S1] links carry the source title) drawn as chips; plain URLs stay links. */
+[class*="st-key-answer-"] a[title] { display: inline-flex; align-items: center; height: 20px; padding: 0 5px; margin-left: 3px;
+  vertical-align: 2px; border-radius: 5px; background: #eeebfd; color: #5842c0; font: 600 12px/1 Arial, sans-serif;
+  text-decoration: none; white-space: nowrap; }
+[class*="st-key-answer-"] a[title]:hover { background: #5842c0; color: #fff; }
+/* Citation buttons under an answer: same chip look; they open the source in the panel. */
+[class*="st-key-chip-"] button { min-height: 0; height: 22px; padding: 0 6px; border-radius: 5px; background: #eeebfd; }
+[class*="st-key-chip-"] button, [class*="st-key-chip-"] button > div { display: flex; align-items: center; }
+[class*="st-key-chip-"] button p { font: 600 12px/1 Arial, sans-serif; color: #5842c0; margin: 0; }
+[class*="st-key-chip-"] button:hover { background: #5842c0; }
+[class*="st-key-chip-"] button:hover p { color: #fff; }
+
+/* "3 sources | 2 tool calls" under each question. */
+[class*="st-key-meta-"] { margin: -0.25rem 0 0.4rem; }
+[class*="st-key-meta-"] button p { font-size: 0.88rem; color: #686978; }
+[class*="st-key-meta-"] button:hover p { color: #5842c0; }
+
+/* Sidebar conversation list: left-aligned rows, one-line titles, accent bar on the active one. */
+[class*="st-key-nav-"] button { justify-content: flex-start; padding: 0.3rem 0.6rem; border-radius: 4px; width: 100%; }
+[class*="st-key-nav-"] button > div, [class*="st-key-nav-"] button span[data-has-shortcut],
+[class*="st-key-nav-"] [data-testid="stMarkdownContainer"] { justify-content: flex-start; width: 100%; min-width: 0; margin: 0; }
+[class*="st-key-nav-"] button p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-size: 0.9rem; }
+[class*="st-key-nav-"] button:hover { background: #EFEFF5; }
+[class*="st-key-nav-active-"] button { background: #EAE7FB; box-shadow: inset 2px 0 0 #5842C0; }
+[class*="st-key-nav-active-"] button p { color: #5139B7; font-weight: 600; }
+
+/* Activity logs: compact secondary text. */
+[class*="st-key-events-"] p { font-size: 0.88rem; line-height: 1.5; color: #3F3F46; }
+[class*="st-key-events-"] [data-testid="stVerticalBlock"] { gap: 0.4rem; }
+
+/* Source list: thin separators instead of cards; the source opened from a citation is highlighted. */
+[class*="st-key-src-"] { border-bottom: 1px solid #ECECF0; padding-bottom: 0.75rem; }
+[class*="st-key-src-"] [data-testid="stImage"] img { border-radius: 3px; box-shadow: 0 1px 3px #26204919; }
+[class*="st-key-src-"] a { font-weight: 550; color: #21212b; overflow-wrap: anywhere; }
+[class*="st-key-src-"] a:hover { color: #5842C0; }
+[class*="st-key-src-focus-"] { box-shadow: inset 2px 0 0 #5842C0; padding-left: 0.6rem; }
+[class*="st-key-src-focus-"] a { color: #5842C0; }
+
+/* Suggested follow-up and empty-state examples look like quiet links, not buttons. */
+.st-key-follow-up button, [class*="st-key-example-"] button { justify-content: flex-start; text-align: left; }
+.st-key-follow-up button p { color: #5842C0; }
+[class*="st-key-example-"] button { color: #3F3F46; }
+[class*="st-key-example-"] button:hover { color: #5842C0; }
+
+/* No fullscreen button on decorative images (logo, source covers); the diagram keeps it. */
+.st-key-brand [data-testid="stElementToolbar"], [class*="st-key-src-"] [data-testid="stElementToolbar"] { display: none; }
